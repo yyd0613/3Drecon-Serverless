@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>3D 模型生成</title>
+    <link href="https://unpkg.com/layui@2.9.16/dist/css/layui.css" rel="stylesheet">
+    <style>
+        input, button {
+            width: 600px;
+            padding: 2px;
+            margin: 5px 0;
+            box-sizing: border-box;
+        }
+        .status {
+            display: none;
+            height: 40px;
+            width: 40px;
+            margin-left: 30px;
+        }
+        .center {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .layui-form-label {
+            width: 100px;
+        }
+        .layui-input-block {
+            margin-left: 130px;
+        }
+        #3d-viewer {
+            width: 600px;
+            height: 600px;
+            margin: auto;
+        }
+    </style>
+    <script src="https://unpkg.com/layui@2.9.16/dist/layui.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/OBJLoader.js"></script>
+</head>
+
+<body>
+    <div id="app" style="padding-top: 50px;">
+        <div class="layui-row">
+            <div class="layui-col-md6 layui-col-md-offset3">
+                <h1 class="center">3D 模型生成 </h1>
+                <form class="layui-form" action="">
+                    <div class="layui-form-item">
+                        <label class="layui-form-label">ServerLess ID</label>
+                        <div class="layui-input-block">
+                            <input type="text" id="serverlessID" placeholder="已经内置，无需输入" autocomplete="off" class="layui-input">
+                        </div>
+                    </div>
+                    <div class="layui-form-item">
+                        <label class="layui-form-label">API Key</label>
+                        <div class="layui-input-block">
+                            <input type="password" id="apiSecret" placeholder="已经内置，无需输入" autocomplete="off" class="layui-input">
+                        </div>
+                    </div>
+                    <div class="layui-form-item">
+                        <label class="layui-form-label">上传图片</label>
+                        <div class="layui-input-block">
+                            <input type="file" id="imageUpload" accept=".jpg, .png" class="layui-input">
+                        </div>
+                    </div>
+                    <div class="layui-form-item">
+                        <label class="layui-form-label">obj</label>
+                        <div class="layui-input-block">
+                            <input type="text" id="obj"  class="layui-input">
+                        </div>
+                    </div>
+                    <div style="display:flex; justify-content:center; gap:8px;">
+                        <button type="button" onClick="queuePrompt()" class="layui-btn">发送请求</button>
+                        <button type="button" onClick="getObj()" class="layui-btn">获取obj</button>
+                    </div>
+                    <!-- <button type="button" onClick="queuePrompt()" class="layui-btn">发送请求</button>
+                    <button type="button" onClick="getObj()" class="layui-btn">获取obj</button> -->
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div style="height: 60px; align-content: center; text-align: center;">
+        <span id="message"></span><img id="status" class="status" src="assets/loading.gif" />
+    </div>
+    <!-- <div>
+        <img id="image" src="" alt="（直接上传图片即可，ServerlessID和API Key已经内置。）">
+    </div> -->
+    <div style="text-align:center;">
+        <img id="image" src="" alt="（直接上传图片即可，ServerlessID和API Key已经内置。）">
+    </div>
+    <div id="3d-viewer"></div>
+    <a id="resultDownload" style="display: none;" download>点击下载 3D 模型</a>
+
+    <!-- 引用 client.js 文件 -->
+    <script src="client.js"></script>
+</body>
+</html>
